@@ -9,18 +9,11 @@ import UIKit
 import CoreData
 
 class ViewController: UIViewController {
-    
-    
     @IBOutlet weak var userNameTF: UITextField!
     @IBOutlet weak var passwordTF: UITextField!
     
-    
-    
     // we need delegate object to access the corecdata files
-
     let delegateObject = UIApplication.shared.delegate as! AppDelegate
-    
-    
     
     // this is the mediator to play with coredata
     var context : NSManagedObjectContext!
@@ -40,15 +33,10 @@ class ViewController: UIViewController {
         
         let newUser = NSManagedObject(entity: entity!, insertInto: context)
         
-        
         saveData(userDataBaseObject: newUser)
     }
     
-    
-    
     func saveData(userDataBaseObject: NSManagedObject){
-        
-        
         if userNameTF.text != "" , passwordTF.text != "" {
             
             userDataBaseObject.setValue(userNameTF.text, forKey: "name")
@@ -71,8 +59,6 @@ class ViewController: UIViewController {
         createDataBase()
     }
     
-    
-    
     // Mark:- Fetching data from database
     func fetchDataFromDataBase(){
         
@@ -81,36 +67,23 @@ class ViewController: UIViewController {
         
         let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "KushalDetails")
         
-        
         do {
             let result  = try managedObejct.fetch(fetchRequest)
             for dataa in result as! [NSManagedObject] {
-                
-            
-                
+                                
                 guard let name = dataa.value(forKey: "name") as? String  else {
                     return
                 }
                 
-                
                 guard let password = dataa.value(forKey: "password") as? String  else {
                     return
                 }
-               
-                    print(name)
-                print(password)
-                  //  print(dataa.value(forKey: "password") as! String)
-                
-               
-                
             }
         } catch {
             print("")
         }
     }
-    
-    
-    
+
    // Mark:- Alert Message Method
     func alert(){
         
@@ -125,8 +98,6 @@ class ViewController: UIViewController {
         
     }
     
-    
-    
     func updateTabeInDataBase(){
         print("Still in progress")
     }
@@ -135,10 +106,8 @@ class ViewController: UIViewController {
         print("Still in progress")
     }
     
-    
     func newFucntionality(){
         // Subhash Added comments
     }
-    
 }
 
